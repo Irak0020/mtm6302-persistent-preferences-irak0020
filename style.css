@@ -1,0 +1,253 @@
+/* ---------- CSS RESET & BASE ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body {
+  font-family: system-ui, 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+  line-height: 1.5;
+  min-height: 100vh;
+  padding: 2rem 1.5rem;
+}
+
+/* main container – responsive, centered */
+.app-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+/* list panel */
+.list-panel {
+  flex: 2;
+  min-width: 260px;
+  background: inherit;
+}
+
+/* preferences panel card */
+.prefs-panel {
+  flex: 1.2;
+  min-width: 260px;
+  background: var(--card-bg, #ffffff);
+  border-radius: 1.5rem;
+  padding: 1.5rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--border-color, #e2e8f0);
+}
+
+/* headings */
+h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  letter-spacing: -0.01em;
+  border-left: 4px solid var(--accent, #3b82f6);
+  padding-left: 0.75rem;
+}
+
+h3 {
+  font-size: 1.25rem;
+  font-weight: 500;
+  margin: 1rem 0 0.75rem 0;
+}
+
+/* DYNAMIC LIST STYLES (3 core variants + base) */
+/* base list reset */
+.dynamic-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+/* STYLE 1: expanded (cards with spacing, background, shadow) */
+.list-style-expanded .dynamic-list li {
+  background: var(--list-item-bg, #f8fafc);
+  margin-bottom: 0.75rem;
+  padding: 1rem 1.2rem;
+  border-radius: 1rem;
+  border: 1px solid var(--border-color, #e2e8f0);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  font-weight: 500;
+  transition: transform 0.1s ease;
+}
+.list-style-expanded .dynamic-list li:hover {
+  transform: translateX(4px);
+  border-left-width: 4px;
+  border-left-color: var(--accent, #3b82f6);
+}
+
+/* STYLE 2: compact (minimal, dense, separator lines) */
+.list-style-compact .dynamic-list li {
+  padding: 0.65rem 0.5rem;
+  border-bottom: 1px solid var(--border-color, #e2e8f0);
+  font-size: 0.95rem;
+}
+.list-style-compact .dynamic-list li:last-child {
+  border-bottom: none;
+}
+.list-style-compact .dynamic-list li:hover {
+  background: var(--hover-bg, #f1f5f9);
+}
+
+/* STYLE 3: badges (pill-shaped, inline-flex, colorful) */
+.list-style-badges .dynamic-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.list-style-badges .dynamic-list li {
+  display: inline-flex;
+  align-items: center;
+  background: var(--badge-bg, #eef2ff);
+  padding: 0.4rem 1rem;
+  border-radius: 40px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--badge-text, #1e293b);
+  border: 1px solid var(--border-color-light, #cbd5e1);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+}
+.list-style-badges .dynamic-list li::before {
+  content: "✦";
+  margin-right: 0.5rem;
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+/* THEMES (3 minimum + dynamic variables) */
+/* Theme 1: Light (default) */
+body.theme-light {
+  --bg-body: #f9fafb;
+  --text-primary: #0f172a;
+  --card-bg: #ffffff;
+  --border-color: #e2e8f0;
+  --accent: #3b82f6;
+  --list-item-bg: #ffffff;
+  --badge-bg: #eef2ff;
+  --badge-text: #1e293b;
+  --hover-bg: #f1f5f9;
+  background: var(--bg-body);
+  color: var(--text-primary);
+}
+
+/* Theme 2: Dark Mode (elegant) */
+body.theme-dark {
+  --bg-body: #0f172a;
+  --text-primary: #e2e8f0;
+  --card-bg: #1e293b;
+  --border-color: #334155;
+  --accent: #60a5fa;
+  --list-item-bg: #1e293b;
+  --badge-bg: #2d3a4e;
+  --badge-text: #cbd5e6;
+  --hover-bg: #2d3a4e;
+  background: var(--bg-body);
+  color: var(--text-primary);
+}
+body.theme-dark .prefs-panel {
+  background: #1e293b;
+}
+body.theme-dark .dynamic-list li {
+  border-color: #334155;
+}
+
+/* Theme 3: Forest (nature calm) */
+body.theme-forest {
+  --bg-body: #eef4ed;
+  --text-primary: #1a3b2f;
+  --card-bg: #fefce8;
+  --border-color: #cbd5b5;
+  --accent: #2b6e4e;
+  --list-item-bg: #fefae0;
+  --badge-bg: #d4e6d4;
+  --badge-text: #2c5e2e;
+  --hover-bg: #e6f0e6;
+  background: var(--bg-body);
+  color: var(--text-primary);
+}
+body.theme-forest .prefs-panel {
+  background: #fefce8;
+}
+body.theme-forest .dynamic-list li {
+  border-color: #c3d2b0;
+}
+
+/* controls styling */
+.control-group {
+  margin-bottom: 1.5rem;
+}
+.control-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  letter-spacing: -0.2px;
+}
+select, .btn-reset {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border-radius: 2rem;
+  border: 1px solid var(--border-color);
+  background: var(--card-bg);
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+}
+.btn-reset {
+  background: var(--accent);
+  color: white;
+  border: none;
+  font-weight: 600;
+  margin-top: 0.5rem;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.btn-reset:hover {
+  opacity: 0.85;
+  transform: scale(0.98);
+}
+.preview-badge {
+  font-size: 0.7rem;
+  margin-top: 0.5rem;
+  opacity: 0.7;
+  text-align: center;
+}
+hr {
+  margin: 1rem 0;
+  border-color: var(--border-color);
+}
+footer {
+  text-align: center;
+  margin-top: 2.5rem;
+  font-size: 0.75rem;
+  opacity: 0.6;
+}
+@media (max-width: 720px) {
+  body {
+    padding: 1rem;
+  }
+  .app-container {
+    flex-direction: column;
+  }
+  .prefs-panel {
+    width: 100%;
+  }
+  .list-style-badges .dynamic-list li {
+    font-size: 0.8rem;
+  }
+}

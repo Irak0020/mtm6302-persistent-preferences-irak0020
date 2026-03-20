@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Persistent Preferences | Theme & List Styles</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-light">
+  <div class="app-container">
+    <!-- DYNAMIC LIST SECTION -->
+    <div class="list-panel">
+      <h2>✨ Color Spectrum</h2>
+      <div class="list-container">
+        <ul class="dynamic-list" id="dynamicList"></ul>
+      </div>
+      <div class="preview-badge">
+        ⚡ 5 vibrant items · dynamic
+      </div>
+    </div>
+
+    <!-- PREFERENCES PANEL -->
+    <div class="prefs-panel" id="prefsPanel">
+      <h3>🎛️ Preferences</h3>
+      <div class="control-group">
+        <label for="themeSelect">🎨 Theme</label>
+        <select id="themeSelect">
+          <option value="light">🌞 Light</option>
+          <option value="dark">🌙 Dark</option>
+          <option value="forest">🌲 Forest</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="listStyleSelect">📋 List Style</label>
+        <select id="listStyleSelect">
+          <option value="expanded">🔘 Expanded (Cards)</option>
+          <option value="compact">📄 Compact (Minimal)</option>
+          <option value="badges">🏷️ Badges (Chips)</option>
+        </select>
+      </div>
+      <button class="btn-reset" id="resetBtn">⟳ Reset to Defaults</button>
+      <hr />
+      <div class="preview-badge">
+        💾 Preferences auto-save · loaded on visit
+      </div>
+    </div>
+  </div>
+  <footer>
+    Persistent Preferences | theme + list style saved locally
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
